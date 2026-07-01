@@ -1,0 +1,104 @@
+{%- comment -%}
+  HIPE-eval site layout. Standalone HTML5 — no Jekyll theme inheritance.
+
+  Pages set `nav_id` in front matter to one of:
+    editions | data | publications | about
+  to highlight the active nav link.
+
+  Index page sets `show_hero: true` to render the hero banner.
+  Other pages get a simple page-header bar (uses `page.title` and `page.subtitle`).
+{%- endcomment -%}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title | default: "HIPE-eval" }}{% unless page.nav_id == "editions" %} · HIPE-eval{% endunless %}</title>
+  <meta name="description" content="HIPE-eval — shared tasks on named entity processing and text repair on historical documents.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ '/assets/css/hipe.css' | relative_url }}">
+</head>
+<body>
+
+{%- assign nav = page.nav_id | default: "" -%}
+
+<nav class="site-nav" aria-label="Primary">
+  <a class="site-name" href="{{ '/' | relative_url }}">HIPE-eval</a>
+  <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" type="button">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links">
+    <li><a href="{{ '/' | relative_url }}"{% if nav == "editions" %} class="is-active" aria-current="page"{% endif %}>Editions</a></li>
+    <li><a href="{{ '/data' | relative_url }}"{% if nav == "data" %} class="is-active" aria-current="page"{% endif %}>Data</a></li>
+    <li><a href="{{ '/publications' | relative_url }}"{% if nav == "publications" %} class="is-active" aria-current="page"{% endif %}>Publications</a></li>
+    <li><a href="{{ '/about' | relative_url }}"{% if nav == "about" %} class="is-active" aria-current="page"{% endif %}>About</a></li>
+  </ul>
+</nav>
+
+{% if page.show_hero %}
+<div class="hero" role="img" aria-label="Reading patron — historical illustration">
+  <div class="hero-overlay" aria-hidden="true"></div>
+  <div class="hero-text">
+    <h1 class="hero-title">HIPE-eval</h1>
+    <p class="hero-subtitle">Evaluation campaigns on named entity processing and text repair on multilingual historical documents.</p>
+  </div>
+  <span class="hero-credit" tabindex="0" aria-label="Image credit">&#9432;<span class="hero-credit-tooltip">Deauville, vendeurs de journaux sur la promenade, 19-08-1926, Bibliothèque nationale de France.</span></span>
+</div>
+{% else %}
+<header class="page-header">
+  <div class="page-header-inner">
+    <h1 class="page-title">{{ page.title }}</h1>
+    {% if page.subtitle %}<p class="page-subtitle">{{ page.subtitle }}</p>{% endif %}
+  </div>
+</header>
+{% endif %}
+
+<main class="page-main">
+  {{ content }}
+</main>
+
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-col-left">
+      <div class="footer-logos">
+        <a href="https://impresso-project.ch" aria-label="Impresso project">
+          <img src="{{ '/assets/images/impresso-logo.png' | relative_url }}" alt="Impresso">
+        </a>
+        <a href="https://www.epfl.ch" aria-label="EPFL">
+          <img src="{{ '/assets/images/EPFL-Logo-BLACK.png' | relative_url }}" alt="EPFL">
+        </a>
+        <a href="https://www.uzh.ch" aria-label="University of Zurich">
+          <img src="{{ '/assets/images/uzh-logo.jpg' | relative_url }}" alt="University of Zurich">
+        </a>
+      </div>
+      <div class="footer-ack">
+        HIPE-eval is developed in the context of the
+        <a href="https://impresso-project.ch">Impresso — Media Monitoring of the Past</a>,
+        funded by the Swiss National Science Foundation (SNSF) under grants
+        <a href="https://data.snf.ch/grants/grant/173719">173719</a> and
+        <a href="https://data.snf.ch/grants/grant/213585">213585</a>.
+      </div>
+    </div>
+    <div class="footer-links">
+      <a href="https://github.com/hipe-eval">HIPE-eval GitHub organisation</a>
+      <a href="https://zenodo.org/communities/hipe-eval">HIPE-eval Zenodo community</a>
+      <a href="{{ '/about#contact' | relative_url }}">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var btn = document.querySelector('.nav-toggle');
+    var links = document.querySelector('.nav-links');
+    if (!btn || !links) return;
+    btn.addEventListener('click', function () {
+      var open = links.classList.toggle('is-open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  })();
+</script>
+
+</body>
+</html>
